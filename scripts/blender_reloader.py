@@ -32,6 +32,7 @@ def _tick():
             namespace = {"__file__": TARGET, "__name__": "__main__"}
             with open(TARGET) as f:
                 exec(compile(f.read(), TARGET, "exec"), namespace)
+            _mtime[0]= mtime
     except Exception as e:
         log(f"error: {e!r}")
         traceback.print_exc()

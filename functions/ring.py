@@ -5,13 +5,8 @@
 # r: ring radius
 # seg: number of segments
 import math
+from mathutils import Vector
 
 def _ring(center, axis_u, axis_v, r, seg):
-    return [
-        (
-            center[0] + r * (axis_u[0] * math.cos(t) + axis_v[0] * math.sin(t)),
-            center[1] + r * (axis_u[1] * math.cos(t) + axis_v[1] * math.sin(t)),
-            center[2] + r * (axis_u[2] * math.cos(t) + axis_v[2] * math.sin(t)),
-        )
-        for t in (2 * math.pi * i / seg for i in range(seg))
-    ]
+    return [center + (axis_u * math.cos(t) + axis_v * math.sin(t)) * r
+            for t in (2 * math.pi * i / seg for i in range(seg))]

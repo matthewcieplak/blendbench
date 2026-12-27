@@ -7,6 +7,7 @@
 import math
 from mathutils import Vector
 
-def _ring(center, axis_u, axis_v, r, seg):
+def _ring(center, axis_u, axis_v, r, seg, phase=0.0):
+    #center, axis_u, axis_v = Vector(center), Vector(axis_u), Vector(axis_v)
     return [center + (axis_u * math.cos(t) + axis_v * math.sin(t)) * r
-            for t in (2 * math.pi * i / seg for i in range(seg))]
+            for t in (2 * math.pi * i / seg + phase for i in range(seg))]

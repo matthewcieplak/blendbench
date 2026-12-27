@@ -12,14 +12,13 @@ def _cylinder(name, section, section_next, seg=4, draw_faces=True, closed=False,
     center = Vector((0.0, -section[0], 0.0))
     axis_u = Vector((section[1]/2.0, 0.0, 0.0))
     axis_v = Vector((0.0, 0.0, section[2]/2.0))
-    radius = 1.0
     _phase  = phase * math.pi / seg
+    radius = 1.0 / math.cos(_phase)  #compensate width/height for phase adjustment
     verts1 = _ring(center, axis_u, axis_v, radius, seg, _phase)
 
     center_n = Vector((0.0, -section_next[0], 0.0))
     axis_u_n = Vector((section_next[1]/2.0, 0.0, 0.0))
     axis_v_n = Vector((0.0, 0.0, section_next[2]/2.0))
-    radius = 1.0
     verts2 = _ring(center_n, axis_u_n, axis_v_n, radius, seg, _phase)
 
     verts = verts1+verts2

@@ -24,7 +24,7 @@ P = {
     "fuselage" : {
         "sides" : 16, #rectangle or n-sided cylinder
         "sections" : [ #stations along fuselage, zed position, width, height, type
-            [0.0, 2.0, 1.2, FuselageTypes.NACELLE],
+            [0.0, 1.8, 1.2, FuselageTypes.NACELLE],
             [2.0, 1.5, 1.0, FuselageTypes.OPEN_TOP],
             [4.0, 0.75, 0.5, FuselageTypes.HOLLOW],
             [4.75, 0.3, 0.2, FuselageTypes.SOLID]

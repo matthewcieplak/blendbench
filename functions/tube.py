@@ -6,7 +6,14 @@
 import bpy
 from mathutils import Vector
 
-def _tube(name, start, end, radius=0.1, resolution=4):
+def _tube(name, start, end, radius=0.1, resolution=4, overlap=0.0):
+    start, end = Vector(start), Vector(end)
+    d = end - start
+    if overlap > 0.0 and d.length > 1e-9:
+        d = d.normalized()
+        start = start - d * overlap   # reach past the joints; the caps end up
+        end = end + d * overlap       # buried inside the neighboring tubes
+
     curve = bpy.data.curves.new(name, type="CURVE")
     curve.dimensions= "3D"
     curve.bevel_depth = radius
@@ -15,7 +22,7 @@ def _tube(name, start, end, radius=0.1, resolution=4):
 
     splines = curve.splines.new("POLY")
     splines.points.add(1)
-    splines.points[0].co = (*Vector(start), 1.0)
-    splines.points[1].co = (*Vector(end), 1.0)
+    splines.points[0].co = (*start, 1.0)
+    splines.points[1].co = (*end, 1.0)
 
     return curve

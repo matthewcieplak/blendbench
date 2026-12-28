@@ -63,9 +63,9 @@ def _cylinder(name, section, section_next, seg=4, draw_faces=True, closed=False,
             #     tubes.append(_tube(f"{name}_t{i}", verts[face[0]], verts[face[3]], 0.005, resolution = 4))
             #     i = i+1
             for edge in ring_edges:
-                tubes.append(_tube(f"{name}_t{i}", verts[edge[0]], verts[edge[1]], tube_radius, resolution = 4))
+                tubes.append(_tube(f"{name}_t{i}", verts[edge[0]], verts[edge[1]], tube_radius, resolution = 4, overlap=0))
             for edge in chord_edges:
-                tubes.append(_tube(f"{name}_t{i}", verts[edge[0]], verts[edge[1]], tube_radius, resolution = 4))
+                tubes.append(_tube(f"{name}_t{i}", verts[edge[0]], verts[edge[1]], tube_radius, resolution = 4, overlap=tube_radius/2))
 
             return tubes
         else:

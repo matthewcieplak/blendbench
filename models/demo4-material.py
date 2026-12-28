@@ -72,3 +72,8 @@ for section in P["fuselage"]["sections"]:
 
 
     n = n+1
+
+
+
+add_sun('blendbench_sun', (0.5,-0.5,0.8), 2.5)
+set_world((0.8,0.4,0.1))

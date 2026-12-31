@@ -25,18 +25,22 @@ collection = init_collection(COLL)
 
 class WingTypes(Enum):
     SOLID = 1
+    FRAME = 2
     OPEN_BOTTOM = 5
 #top level craft parameters
 P = {
     "wing" : {
         "sides" : 8, #rectangle or n-sided cylinder
         "sections" : [ #stations along fuselage: position_x, length, thickness, offset_y, offset_z, type
-            [0.5, 1.1, 0.25, 1.0, 0.2, WingTypes.SOLID],
-            [1.5, 1.2, 0.2,  1.0, 0.2, WingTypes.OPEN_BOTTOM],
-            [2.5, 0.9, 0.15, 1.0, 0.3, WingTypes.OPEN_BOTTOM],
-            [3.5, 0.5, 0.1,  1.0, 0.4, WingTypes.OPEN_BOTTOM]
+            [0.5, 1.1, 0.25, 1.0, 0.2],
+            [1.5, 1.2, 0.2,  1.0, 0.2],
+            [2.5, 0.9, 0.15, 1.0, 0.3],
+            [3.5, 0.5, 0.1,  1.0, 0.4]
         ],
-        "orientation" : Vector((0.0,1.0,0.0))
+        "orientation" : Vector((0.0,1.0,0.0)),
+        "type" : WingTypes.SOLID,
+        "draw_ribs" : True,
+        "draw_spars" : True
     }
 }
 
@@ -46,38 +50,40 @@ canvas = part_material("canvas", (0.85, 0.78, 0.62), roughness=0.90)
 #generate fuselage
 n = 0
 for section in P["wing"]["sections"]:
-    # if len(P["wing"]["sections"]) <= n+1:
-    #     continue
+    name = f"wing_section_{n}"
 
-    # section_next = P["fuselage"]["sections"][n+1]
-
-
-    # if section[3] == Wingty.HOLLOW:
-    #     tubes = _cylinder(f"fuselage_section_{n}", section, section_next, seg=P["fuselage"]["sides"], draw_faces=False, cylinder_type=CylinderTypes.TRUSS,tube_radius=0.02)
-    #     for tube in tubes:
-    #         ob = bpy.data.objects.new(f"{tube.name}", tube)
-    #         ob.data.materials.append(steel)
-    #         collection.objects.link(ob)
-    # else:
     airfoil = _airfoil(section[0], section[1], section[2], section[3], section[4], sections=P["wing"]["sides"])
     # airfoil = _airfoil(f"wing_section_section_{n}", section, seg=P["fuselage"]["sides"])
 
-    # edges = []
-    # num_sides = P["wing"]["sides"]
-    # for i in range (p*num_sides+1):
-    #     if (i < num_sides)
-    #     edges += i,
+    if P["wing"]["draw_ribs"]:
+        edges = []
+        num_sides = P["wing"]["sides"]
+        for i in range (num_sides):
+            if (i < num_sides):
+                edges.append([i,i+1])
+            if P["wing"]["type"] == WingTypes.SOLID:
+                if (i == num_sides-1):
+                    edges.append([i+num_sides,0])
+                    print(i)
+                else:
+                    # print(i)
+                    edges.append([i+num_sides,i+num_sides+1])
 
-    # b_section_lines = bpy.data.meshes.new(f"{name}_lines")
-    # b_section_lines.from_pydata(verts, ring_edges, [], shade_flat=True)
+
+
+        print(edges)
+        b_section_ribs = bpy.data.meshes.new(f"{name}_ribs")
+        b_section_ribs.from_pydata(airfoil, edges, [], shade_flat=True)
+        ob = bpy.data.objects.new(f"{name}_ribs", b_section_ribs)
+        collection.objects.link(ob)
+
+        print('excess')
     # b_section_lines.from_pydata(verts, chord_edges, [], shade_flat=True)
-    print(airfoil)
+    # print(airfoil)
 
     b_section_points = bpy.data.meshes.new(f"airfoil_points")
     b_section_points.from_pydata(airfoil, [], [], shade_flat=True)
-
-
-    ob = bpy.data.objects.new(f"wing_section_{n}", b_section_points)
+    ob = bpy.data.objects.new(f"airfoil_points_{n}", b_section_points)
     # ob.data.materials.append(steel)
     collection.objects.link(ob)
 

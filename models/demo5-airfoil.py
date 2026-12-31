@@ -31,7 +31,7 @@ P = {
     "wing" : {
         "sides" : 8, #rectangle or n-sided cylinder
         "sections" : [ #stations along fuselage: position_x, length, thickness, offset_y, offset_z, type
-            [0.5, 1.5, 0.25, 1.0, 0.1, WingTypes.SOLID],
+            [0.5, 1.1, 0.25, 1.0, 0.2, WingTypes.SOLID],
             [1.5, 1.2, 0.2,  1.0, 0.2, WingTypes.OPEN_BOTTOM],
             [2.5, 0.9, 0.15, 1.0, 0.3, WingTypes.OPEN_BOTTOM],
             [3.5, 0.5, 0.1,  1.0, 0.4, WingTypes.OPEN_BOTTOM]

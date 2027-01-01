@@ -15,7 +15,7 @@ def _airfoil(position_x, length, thickness, offset_y, offset_z, sections=4):
     verts = []
     verts2 = []
     for s in range(sections+1):
-        z = s * 1.0 /(sections) #x in the formula
+        # z = s * 1.0 /(sections) #x in the formula
         z = math.pow(s * 1.0 / sections, 2)
         y = 5 * thickness * (0.2959 * math.sqrt(z) - 0.1250 * z - 0.3516 * math.pow(z,2) + 0.2843 * math.pow(z,3) - 0.1015 * math.pow(z,4))
         verts.append( [z*length + offset_z, position_x, y+offset_y,]);

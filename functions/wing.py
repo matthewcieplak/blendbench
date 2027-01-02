@@ -44,6 +44,18 @@ def _wing(name, sides, sections, orientation, draw_ribs=True, draw_spars=True, s
                     idx = n*sides+1
                     edges.append([idx,idx+1])
 
+        if draw_spars and n > 0:
+            for i in range (sides+1):
+                if symmetrical:
+                    idx = n * sides * 2 + i
+                    idx_prev = (n-1) * sides * 2 + i
+                    edges.append([idx, idx_prev]) #draw top
+                    if i > 0 and i < sides:
+                        edges.append([idx+sides, idx_prev+sides])
+                else:
+                    idx = n*sides+1
+                    edges.append([idx,idx+1])
+
 
         n = n + 1
 

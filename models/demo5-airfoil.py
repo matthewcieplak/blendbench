@@ -48,10 +48,10 @@ P = {
 steel  = part_material("steel",  (0.10, 0.10, 0.11), metallic=1.0, roughness=0.35)
 canvas = part_material("canvas", (0.85, 0.78, 0.62), roughness=0.90)
 
-wing = _wing("wing_1", P["wing"]["sides"], P["wing"]["sections"], P["wing"]["orientation"], symmetrical=P["wing"]["symmetrical"])
+wing = _wing("wing_1", P["wing"]["sides"], P["wing"]["sections"], P["wing"]["orientation"], draw_spars=P["wing"]["draw_spars"], draw_ribs=P["wing"]["draw_ribs"], symmetrical=P["wing"]["symmetrical"])
 
-for rib in wing:
-    collection.objects.link(rib)
+for obj in wing:
+    collection.objects.link(obj)
     # rib.material.
 
 

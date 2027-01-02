@@ -13,8 +13,9 @@ from mathutils import Vector
 from enum import Enum
 from functions.tube import _tube
 from functions.airfoil import _airfoil
+from functions.utils import bpy_from_pydata
 
-def _wing(name, sides, sections, orientation, draw_ribs=True, draw_spars=True, symmetrical=False, tube_radius=0.001):
+def _wing(name, sides, sections, orientation, draw_ribs=False, draw_spars=False, draw_faces=True, symmetrical=False, tube_radius=0.001):
 
     #generate fuselage
     n = 0
@@ -22,6 +23,7 @@ def _wing(name, sides, sections, orientation, draw_ribs=True, draw_spars=True, s
     airfoils = []
     edges = []
     spars = []
+    faces = []
 
     for section in sections:
         s_name = f"{name}_s{n}"
@@ -44,26 +46,58 @@ def _wing(name, sides, sections, orientation, draw_ribs=True, draw_spars=True, s
                     idx = n*sides+1
                     edges.append([idx,idx+1])
 
-        if draw_spars and n > 0:
+        #draw spars and faces
+        if n > 0:
             for i in range (sides+1):
                 if symmetrical:
                     idx = n * sides * 2 + i
                     idx_prev = (n-1) * sides * 2 + i
-                    edges.append([idx, idx_prev]) #draw top
+                    spars.append([idx, idx_prev]) #draw top
+                    if i < sides:
+                        faces.append([idx,idx+1,idx_prev+1,idx_prev]) #draw top face
+                        if i == sides-1:
+                            faces.append([idx+sides,idx-sides+1,idx_prev-sides+1, idx_prev+sides]) #final bottom face
+                        else:
+                            faces.append([idx+sides,idx+sides+1,idx_prev+sides+1,idx_prev+sides]) #bottom face
                     if i > 0 and i < sides:
-                        edges.append([idx+sides, idx_prev+sides])
+                        spars.append([idx+sides, idx_prev+sides]) #draw bottom spars
                 else:
                     idx = n*sides+1
-                    edges.append([idx,idx+1])
+                    spars.append([idx,idx+1])
+
+            if symmetrical and n==len(sections):
+                z=2
+                #draw final flat face enclosing wingtip
+                    # faces.append
+
+
+
+        # #draw faces
+        # for i in range (sides+1):
+        #     faces.append([i,i+1,i+sides+1,i+sides])
 
 
         n = n + 1
 
 
-    b_section_rib = bpy.data.meshes.new(f"{s_name}")
-    b_section_rib.from_pydata(airfoils, edges, [], shade_flat=False)
-    ob = bpy.data.objects.new(f"{s_name}", b_section_rib)
-    objects.append(ob)
+    if (draw_ribs):
+        b_section_rib = bpy.data.meshes.new(f"{name}_ribs")
+        b_section_rib.from_pydata(airfoils, edges, [], shade_flat=False)
+        ob_rib = bpy.data.objects.new(f"{s_name}_ribs", b_section_rib)
+        objects.append(ob_rib)
+
+    if (draw_spars):
+        b_section_spar = bpy.data.meshes.new(f"{name}_spars")
+        b_section_spar.from_pydata(airfoils, spars, [], shade_flat=False)
+        ob_spar = bpy.data.objects.new(f"{name}_spars", b_section_spar)
+        objects.append(ob_spar)
+
+    if (draw_faces):
+        b_section_faces  = bpy.data.meshes.new(f"{name}_faces")
+        bpy_from_pydata(b_section_faces, airfoils, [], faces, shade_flat=True)
+        # b_section_faces.from_pydata()
+        ob_faces = bpy.data.objects.new(f"fuselage_section_{n}", b_section_faces)
+        objects.append(ob_faces)
 
 #     if draw_spars:
 #         verts = []

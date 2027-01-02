@@ -18,29 +18,58 @@ def _wing(name, sides, sections, orientation, draw_ribs=True, draw_spars=True, s
 
     #generate fuselage
     n = 0
-    ribs = []
+    objects = []
+    airfoils = []
+    edges = []
+    spars = []
 
     for section in sections:
         s_name = f"{name}_s{n}"
-        print(s_name)
+        # print(s_name)
         airfoil = _airfoil(section[0], section[1], section[2], section[3], section[4], sections=sides)
+        airfoils.extend(airfoil)
         # airfoil = _airfoil(f"wing_section_section_{n}", section, seg=P["fuselage"]["sides"])
-        print(section[0])
+        # print(section[0])
         if draw_ribs:
-            edges = []
             for i in range (sides):
-                if (i < sides):
-                    edges.append([i,i+1])
                 if symmetrical:
+                    idx = n * sides * 2 + i
+                    edges.append([idx,idx+1]) #draw top
                     if (i == sides-1):
-                        edges.append([i+sides,0])
+                        z=1
+                        edges.append([idx+sides, idx-i]) #connect last point to first point in rib
                     else:
-                        edges.append([i+sides,i+sides+1])
+                        edges.append([idx+sides,idx+sides+1]) # draw bottom
+                else:
+                    idx = n*sides+1
+                    edges.append([idx,idx+1])
 
-            b_section_ribs = bpy.data.meshes.new(f"{s_name}")
-            b_section_ribs.from_pydata(airfoil, edges, [], shade_flat=False)
-            ob = bpy.data.objects.new(f"{s_name}", b_section_ribs)
-            ribs.append(ob)
+
+        n = n + 1
+
+
+    b_section_rib = bpy.data.meshes.new(f"{s_name}")
+    b_section_rib.from_pydata(airfoils, edges, [], shade_flat=False)
+    ob = bpy.data.objects.new(f"{s_name}", b_section_rib)
+    objects.append(ob)
+
+#     if draw_spars:
+#         verts = []
+#         edges = []
+#         for i in range (sides):
+#             if (i < sides):
+#                 verts.append = airfoils[i][i]
+#                 edges.append([i,i+1])
+#             if symmetrical:
+#                 if (i == sides-1):
+#                     edges.append([i+sides,0])
+#                 else:
+#                     edges.append([i+sides,i+sides+1])
+#
+#         b_section_ribs = bpy.data.meshes.new(f"{s_name}")
+#         b_section_ribs.from_pydata(airfoil, edges, [], shade_flat=False)
+#         ob = bpy.data.objects.new(f"{s_name}", b_section_ribs)
+#         ribs.append(ob)
 
 
         # b_section_lines.from_pydata(verts, chord_edges, [], shade_flat=True)
@@ -50,6 +79,6 @@ def _wing(name, sides, sections, orientation, draw_ribs=True, draw_spars=True, s
         # b_section_points.from_pydata(airfoil, [], [], shade_flat=True)
         # ob = bpy.data.objects.new(f"airfoil_points_{n}", b_section_points)
 
-        n = n+1
 
-    return ribs
+
+    return objects
